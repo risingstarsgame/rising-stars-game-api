@@ -21,7 +21,17 @@ const authMiddleware = async (context: Context, next: Next) => {
   await next();
 };
 
-app.use('/exports/*', authMiddleware);
+// Public read endpoint: GET /exports/import/:id. Everything else under
+// /exports and all of /records still requires the API key.
+const PUBLIC_IMPORT_PATH = /^\/exports\/import\/[^/]+$/;
+
+app.use('/exports/*', async (context: Context, next: Next) => {
+  if (context.req.method === 'GET' && PUBLIC_IMPORT_PATH.test(context.req.path)) {
+    return next();
+  }
+  return authMiddleware(context, next);
+});
+
 app.use('/records/*', authMiddleware);
 
 // ----- Error handler -----
