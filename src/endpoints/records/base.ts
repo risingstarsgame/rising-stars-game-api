@@ -3,6 +3,7 @@ import { z } from 'zod';
 export const frameSchema = z.object({
     animation_id: z.number().optional(),
     animation_speed: z.string().optional(),
+    animation_priority: z.string().optional(),
     emote_playing: z.boolean().optional(),
     frame_interval: z.number(),
     hrp_relative_cf: z.object({

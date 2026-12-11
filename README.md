@@ -96,14 +96,15 @@ Records are stored as gzip-compressed MessagePack blobs and returned as JSON aft
 
 **`frames` field** — array of objects with the following structure:
 
-| Field             | Type               | Description                                |
-|-------------------|--------------------|--------------------------------------------|
-| `animation_id`    | number (optional)  |                                            |
-| `animation_speed` | string (optional)  |                                            |
-| `emote_playing`   | boolean (optional) |                                            |
-| `frame_interval`  | number             | Index into `frame_interval_map`            |
-| `hrp_relative_cf` | object             | Contains `pos` and `rot` arrays of strings |
-| `player_message`  | string (optional)  |                                            |
+| Field                | Type               | Description                                |
+|----------------------|--------------------|--------------------------------------------|
+| `animation_id`       | number (optional)  |                                            |
+| `animation_speed`    | string (optional)  |                                            |
+| `animation_priority` | string (optional)  |                                            |
+| `emote_playing`      | boolean (optional) |                                            |
+| `frame_interval`     | number             | Index into `frame_interval_map`            |
+| `hrp_relative_cf`    | object             | Contains `pos` and `rot` arrays of strings |
+| `player_message`     | string (optional)  |                                            |
 
 ---
 
